@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>订阅额度</title>
+  <link rel="stylesheet" href="ui.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body class="popup-page">
+  <main class="dashboard">
+    <header class="dashboard-header">
+      <img class="app-icon" src="icons/extension-48.png" width="34" height="34" alt="">
+      <h1>订阅额度</h1>
+      <a class="icon-button" href="settings.html" target="_blank" rel="noopener" aria-label="打开设置" title="设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h4l.5 2.3 2 .9 2-.9 2 3.4-1.7 1.5v2l1.7 1.5-2 3.4-2-.9-2 .9L14 20h-4l-.5-2.3-2-.9-2 .9-2-3.4 1.7-1.5v-2L3.5 9.7l2-3.4 2 .9 2-.9z"/><circle cx="12" cy="12" r="2.6"/></svg>
+      </a>
+    </header>
+
+    <div class="sources" aria-label="订阅服务">
+      <section class="source" id="codex" aria-labelledby="codex-title">
+        <header class="source-header">
+          <span class="source-icon codex-icon" aria-hidden="true">
+            <img src="icons/chatgpt.png" width="22" height="22" alt="">
+          </span>
+          <div class="source-title"><h2 id="codex-title">ChatGPT / Codex</h2><p data-plan>用量窗口</p></div>
+          <span class="source-status" data-status>读取中</span>
+        </header>
+        <section class="banked-reset" id="codex-banked-reset" aria-labelledby="banked-reset-title" hidden>
+          <div class="banked-reset-heading">
+            <h3 id="banked-reset-title">重置次数</h3>
+            <strong data-banked-count>—</strong>
+          </div>
+          <p class="banked-reset-details" data-banked-expiry hidden>
+            <span>距离下次 <strong data-banked-remaining>—</strong></span>
+            <span>过期时间 <strong data-banked-time>—</strong></span>
+          </p>
+        </section>
+        <div class="source-content" data-content><p class="source-message">正在读取本地状态…</p></div>
+        <footer class="source-footer">
+          <span data-updated></span>
+          <a class="codex-usage-link" href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">官方用量 <span class="external-arrow" aria-hidden="true"></span></a>
+        </footer>
+      </section>
+
+      <section class="source" id="go" aria-labelledby="go-title">
+        <header class="source-header">
+          <span class="source-icon go-icon" aria-hidden="true">
+            <img src="icons/opencode.svg" width="22" height="22" alt="">
+          </span>
+          <div class="source-title"><h2 id="go-title">OpenCode Go</h2><p>订阅用量</p></div>
+          <span class="source-status" data-status>读取中</span>
+        </header>
+        <div class="source-content" data-content><p class="source-message">正在读取本地状态…</p></div>
+        <footer class="source-footer">
+          <span data-updated></span>
+          <a href="https://opencode.ai/console" target="_blank" rel="noopener noreferrer">官方控制台 <span class="external-arrow" aria-hidden="true"></span></a>
+        </footer>
+      </section>
+    </div>
+
+    <p class="page-message" id="message" role="status" hidden></p>
+    <footer class="dashboard-footer">
+      <span>每 5 分钟刷新</span>
+      <button class="refresh-button" id="refresh" type="button" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v5h-5m4.2 0a7.5 7.5 0 1 0-.8 7.2"/></svg>
+        <span>刷新</span>
+      </button>
+    </footer>
+  </main>
+
+  <template id="meter-template">
+    <div class="quota">
+      <div class="quota-heading"><span class="quota-label"></span><span class="quota-number"></span></div>
+      <progress class="quota-progress" max="100"></progress>
+      <span class="quota-reset"></span>
+    </div>
+  </template>
+</body>
+</html>

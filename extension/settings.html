@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>连接设置 · 订阅额度</title>
+  <link rel="stylesheet" href="ui.css">
+  <script type="module" src="settings.js"></script>
+</head>
+<body>
+  <main class="settings-page">
+    <header class="settings-header">
+      <a class="small-link" href="popup.html">‹ 用量概览</a>
+      <img class="app-icon" src="icons/extension-48.png" width="42" height="42" alt="">
+      <h1>连接设置</h1>
+    </header>
+    <p class="page-message" id="settings-error" role="status" hidden></p>
+
+    <section class="settings-section" id="codex" aria-labelledby="codex-title">
+      <div class="settings-title">
+        <h2 id="codex-title">
+          <span class="source-icon codex-icon" aria-hidden="true"><img src="icons/chatgpt.png" width="22" height="22" alt=""></span>
+          ChatGPT / Codex
+        </h2>
+        <span class="source-status" id="codex-state">读取中</span>
+      </div>
+      <p>先在此 Chrome 用户配置中<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">登录 ChatGPT</a>，再连接。扩展使用当前网页会话读取 Codex 用量，登录凭据仅在查询期间使用。</p>
+      <div class="settings-actions">
+        <button class="button primary" id="connect" type="button" disabled>连接 ChatGPT</button>
+        <button class="button secondary" id="disconnect" type="button" hidden>断开</button>
+      </div>
+      <p class="settings-feedback" id="codex-feedback" role="status" hidden></p>
+    </section>
+
+    <section class="settings-section" id="go" aria-labelledby="go-title">
+      <div class="settings-title">
+        <h2 id="go-title">
+          <span class="source-icon go-icon" aria-hidden="true"><img src="icons/opencode.svg" width="22" height="22" alt=""></span>
+          OpenCode Go
+        </h2>
+        <span class="source-status" id="go-state">读取中</span>
+      </div>
+      <p>使用订阅对应的 <a href="https://opencode.ai/console" target="_blank" rel="noopener noreferrer">OpenCode API Key</a>。密钥保存在此 Chrome 配置，查询时仅发送给 opencode.ai。</p>
+      <form id="go-form" autocomplete="off">
+        <label for="go-key">API Key</label>
+        <input id="go-key" type="password" required maxlength="1024" spellcheck="false" autocomplete="off" placeholder="粘贴 OpenCode API Key">
+        <div class="settings-actions">
+          <button class="button primary" id="save-key" type="submit" disabled>保存并验证</button>
+          <button class="button secondary" id="clear-key" type="button" hidden>移除密钥</button>
+        </div>
+      </form>
+      <p class="settings-feedback" id="go-feedback" role="status" hidden></p>
+    </section>
+
+    <section class="settings-section" aria-labelledby="notify-title">
+      <div class="settings-title"><h2 id="notify-title">低额度提醒</h2><span class="source-status" id="notify-state">读取中</span></div>
+      <p>额度降至 15% 或以下时，通过 Chrome 通知提醒。工具栏角标显示已同步窗口中的最低剩余百分比。</p>
+      <button class="button secondary" id="notifications" type="button" aria-pressed="false" disabled>开启提醒</button>
+      <p class="settings-feedback" id="notify-feedback" role="status" hidden></p>
+    </section>
+  </main>
+</body>
+</html>
